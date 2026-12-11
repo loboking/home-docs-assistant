@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>우리집 서류 비서</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header><div class="wrap"><small>가족의 서류를 놓치지 않도록</small><h1>우리집 서류 비서</h1><p>읽고, 근거를 확인하고, 할 일을 확정하세요.</p></div></header>
+  <main class="wrap">
+    <div class="grid">
+      <section class="box"><h2>서류 넣기</h2><p class="muted">사진을 올리거나 문자·안내문을 붙여 넣으세요.</p>
+        <textarea id="text" aria-label="안내문 내용" placeholder="안내문을 여기에 붙여 넣으세요"></textarea>
+        <input id="file" type="file" accept="image/png,image/jpeg,image/webp" aria-label="서류 사진">
+        <p><small>분석 내용은 Anthropic 서비스로 전송됩니다. 실제 개인정보는 입력하지 마세요.</small></p>
+        <button id="analyze">AI로 정리하기</button><p id="message" role="status"></p>
+      </section>
+      <section class="box"><h2>이번 주에 할 일</h2><p class="muted">확정된 항목 중 오늘부터 7일 이내의 마감입니다.</p>
+        <div id="week"></div><a class="button" href="/calendar.ics">확정 일정 .ics 받기</a>
+        <p><small>원문 근거가 확인된 날짜만 캘린더에 담습니다.</small></p>
+      </section>
+    </div>
+    <section id="parent" class="parent box" hidden><h2>부모님께 보내기</h2><p id="parent-text" class="parent-text"></p><button id="copy">문자 복사</button> <button id="close-parent" class="secondary">닫기</button><p id="copy-status" role="status"></p></section>
+    <h2>서류에서 찾은 할 일</h2><p class="muted">날짜·금액과 원문을 비교한 다음 확정하세요.</p><div id="tasks"></div>
+    <details><summary>가장 최근에 읽은 원문</summary><p id="source" class="source"></p></details>
+  </main>
+</body></html>
